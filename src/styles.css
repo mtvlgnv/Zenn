@@ -1,0 +1,263 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Editorial-academic design system.
+ * Warm-paper light mode, ink-dark dark mode, single burnt-orange accent.
+ * All colors in oklch.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.375rem;
+
+  --background: oklch(0.975 0.014 85);
+  --foreground: oklch(0.22 0.018 50);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.018 50);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.018 50);
+
+  --primary: oklch(0.82 0.17 95);
+  --primary-foreground: oklch(0.2 0.02 95);
+  --secondary: oklch(0.93 0.018 80);
+  --secondary-foreground: oklch(0.22 0.018 50);
+  --muted: oklch(0.93 0.018 80);
+  --muted-foreground: oklch(0.46 0.012 60);
+  --accent: oklch(0.82 0.17 95);
+  --accent-foreground: oklch(0.2 0.02 95);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.9 0.014 70);
+  --input: oklch(0.9 0.014 70);
+  --ring: oklch(0.82 0.17 95);
+
+  --chart-1: oklch(0.82 0.17 95);
+  --chart-2: oklch(0.65 0.15 35);
+  --chart-3: oklch(0.45 0.12 25);
+  --chart-4: oklch(0.7 0.1 40);
+  --chart-5: oklch(0.4 0.08 20);
+
+  --sidebar: oklch(0.975 0.014 85);
+  --sidebar-foreground: oklch(0.22 0.018 50);
+  --sidebar-primary: oklch(0.82 0.17 95);
+  --sidebar-primary-foreground: oklch(0.2 0.02 95);
+  --sidebar-accent: oklch(0.93 0.018 80);
+  --sidebar-accent-foreground: oklch(0.22 0.018 50);
+  --sidebar-border: oklch(0.9 0.014 70);
+  --sidebar-ring: oklch(0.82 0.17 95);
+}
+
+.dark {
+  --background: oklch(0.16 0.008 60);
+  --foreground: oklch(0.92 0.018 80);
+  --card: oklch(0.18 0.008 60);
+  --card-foreground: oklch(0.92 0.018 80);
+  --popover: oklch(0.18 0.008 60);
+  --popover-foreground: oklch(0.92 0.018 80);
+
+  --primary: oklch(0.85 0.17 95);
+  --primary-foreground: oklch(0.16 0.008 60);
+  --secondary: oklch(0.22 0.008 60);
+  --secondary-foreground: oklch(0.92 0.018 80);
+  --muted: oklch(0.22 0.008 60);
+  --muted-foreground: oklch(0.7 0.012 65);
+  --accent: oklch(0.85 0.17 95);
+  --accent-foreground: oklch(0.16 0.008 60);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.27 0.008 60);
+  --input: oklch(0.27 0.008 60);
+  --ring: oklch(0.85 0.17 95);
+
+  --chart-1: oklch(0.85 0.17 95);
+  --chart-2: oklch(0.7 0.16 35);
+  --chart-3: oklch(0.55 0.12 25);
+  --chart-4: oklch(0.75 0.1 40);
+  --chart-5: oklch(0.5 0.08 20);
+
+  --sidebar: oklch(0.16 0.008 60);
+  --sidebar-foreground: oklch(0.92 0.018 80);
+  --sidebar-primary: oklch(0.85 0.17 95);
+  --sidebar-primary-foreground: oklch(0.16 0.008 60);
+  --sidebar-accent: oklch(0.22 0.008 60);
+  --sidebar-accent-foreground: oklch(0.92 0.018 80);
+  --sidebar-border: oklch(0.27 0.008 60);
+  --sidebar-ring: oklch(0.85 0.17 95);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    position: relative;
+  }
+
+  /* paper-grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: multiply;
+  }
+
+  .dark body::before {
+    opacity: 0.05;
+    mix-blend-mode: screen;
+  }
+
+  /* lift app content above grain */
+  body > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-feature-settings: "ss01";
+  }
+
+  /* tabular numerals everywhere by default for numeric UI */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* one-time staggered card reveal */
+@keyframes editorial-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.editorial-rise {
+  opacity: 0;
+  animation: editorial-rise 400ms ease-out forwards;
+}
+
+@keyframes atlas-plate-in {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes atlas-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.atlas-plate {
+  opacity: 0;
+  transform: scale(1.02);
+  transform-origin: center;
+  animation: atlas-plate-in 900ms ease-out 1100ms forwards;
+}
+
+.atlas-caption {
+  opacity: 0;
+  animation: atlas-fade-in 600ms ease-out 2150ms forwards;
+}
+
+@keyframes auth-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes auth-shimmer {
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
+}
+
+.auth-image {
+  opacity: 0;
+  animation: atlas-fade-in 600ms ease-out forwards;
+}
+
+.auth-stagger > .auth-row {
+  opacity: 0;
+  animation: auth-rise 400ms ease-out forwards;
+}
+.auth-stagger > .auth-row:nth-child(1) { animation-delay: 0ms; }
+.auth-stagger > .auth-row:nth-child(2) { animation-delay: 60ms; }
+.auth-stagger > .auth-row:nth-child(3) { animation-delay: 120ms; }
+.auth-stagger > .auth-row:nth-child(4) { animation-delay: 180ms; }
+.auth-stagger > .auth-row:nth-child(5) { animation-delay: 240ms; }
+.auth-stagger > .auth-row:nth-child(6) { animation-delay: 300ms; }
+
+/* Density compact mode — affects vertical paddings used across the app */
+html[data-density="compact"] .py-5 { padding-top: 0.85rem; padding-bottom: 0.85rem; }
+html[data-density="compact"] .py-8 { padding-top: 1.4rem; padding-bottom: 1.4rem; }
+html[data-density="compact"] .py-10 { padding-top: 1.7rem; padding-bottom: 1.7rem; }
+html[data-density="compact"] .py-12 { padding-top: 2rem; padding-bottom: 2rem; }
+html[data-density="compact"] .gap-12 { gap: 2rem; }
+
+/* Reduce motion */
+html[data-reduce-motion="true"] *, html[data-reduce-motion="true"] *::before, html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
